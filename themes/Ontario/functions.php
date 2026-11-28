@@ -148,7 +148,7 @@ if (! function_exists('ontario_success_page_url')) {
 if (! function_exists('ontario_uses_newsite_design')) {
     function ontario_uses_newsite_design(): bool
     {
-        if (is_admin()) {
+        if (is_admin() || ontario_is_classic_preview()) {
             return false;
         }
 
@@ -161,6 +161,10 @@ if (! function_exists('ontario_uses_newsite_design')) {
 if (! function_exists('ontario_site_display_mode')) {
     function ontario_site_display_mode(): string
     {
+        if (ontario_is_classic_preview()) {
+            return 'full';
+        }
+
         $mode = sanitize_key(ontario_site_field('display_mode', 'full'));
 
         return in_array($mode, ['full', 'simple', 'choice'], true) ? $mode : 'full';
@@ -506,7 +510,10 @@ add_filter('body_class', static function (array $classes): array {
     if ($site_host === 'refundassist.info' || $site_host === 'www.refundassist.info') {
         $classes[] = 'refundassist-site';
     }
-    if ($is_ontarioclaims_site || in_array($site_host, ['refundassist.info', 'www.refundassist.info', 'primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true)) {
+    if (ontario_is_classic_preview()) {
+        $classes[] = 'ontario-classic-preview';
+    }
+    if ((ontario_is_classic_preview() && ontario_site_field('phone_href') !== '' && ontario_site_field('phone_number') !== '') || $is_ontarioclaims_site || in_array($site_host, ['refundassist.info', 'www.refundassist.info', 'primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true)) {
         $classes[] = 'ontario-sticky-contact-site';
     }
 
@@ -528,6 +535,11 @@ function ontario_requested_site_path(): string
     return $request_path;
 }
 
+function ontario_is_classic_preview(): bool
+{
+    return ontario_requested_site_path() === 'newsite1';
+}
+
 function ontario_uses_light_green_palette(): bool
 {
     return in_array(ontario_requested_site_path(), ['', 'success'], true)
@@ -541,7 +553,7 @@ add_action('template_redirect', static function (): void {
 
     $request_path = ontario_requested_site_path();
 
-    if (in_array($request_path, ['newsite2', 'newsite3', 'newsite4'], true)) {
+    if (in_array($request_path, ['newsite1', 'newsite2', 'newsite3', 'newsite4'], true)) {
         global $wp_query;
 
         if ($wp_query instanceof WP_Query) {
@@ -677,6 +689,13 @@ add_action('wp_enqueue_scripts', static function (): void {
                     is_readable($theme_dir . $palette_path) ? (string) filemtime($theme_dir . $palette_path) : $version
                 );
             }
+        } elseif (ontario_is_classic_preview()) {
+            wp_enqueue_style(
+                'ontario-theme',
+                $theme_uri . '/assets/css/styles.css',
+                [],
+                is_readable($theme_css_path) ? (string) filemtime($theme_css_path) : $version
+            );
         } else {
             wp_register_style('ontario-theme', false, [], $version);
             wp_enqueue_style('ontario-theme');

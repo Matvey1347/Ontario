@@ -74,7 +74,7 @@ function ontario_page_cache_request_key(): string
     // of its normal utility functions.
     $path = (string) parse_url($request_uri, PHP_URL_PATH);
 
-    if (! in_array($path, ['', '/', '/newsite2', '/newsite2/', '/newsite3', '/newsite3/', '/newsite4', '/newsite4/'], true)) {
+    if (! in_array($path, ['', '/', '/newsite1', '/newsite1/', '/newsite2', '/newsite2/', '/newsite3', '/newsite3/', '/newsite4', '/newsite4/'], true)) {
         return '';
     }
 

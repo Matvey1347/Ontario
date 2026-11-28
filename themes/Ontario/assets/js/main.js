@@ -957,8 +957,9 @@
     let error = container.querySelector('.field-error');
 
     if (!error) {
-      error = document.createElement('div');
+      error = document.createElement(container.matches('label') ? 'span' : 'div');
       error.className = 'field-error';
+      error.setAttribute('role', 'alert');
       container.appendChild(error);
     }
 
