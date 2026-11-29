@@ -19,8 +19,7 @@ $is_primeadvisory_site = in_array($current_host, ['primeadvisorycanada.info', 'w
 $is_ontarioclaims_site = str_contains($current_host, 'ontarioclaims');
 $is_sticky_contact_site = $is_refundassist_site || $is_primeadvisory_site || $is_ontarioclaims_site;
 $form_anchor = '#' . ontario_primary_form_anchor();
-$current_path = ontario_requested_site_path();
-$form_url = (($is_newsite_page && $current_path === '') || in_array($current_path, ['newsite1', 'newsite2', 'newsite3', 'newsite4'], true))
+$form_url = $is_newsite_page && ontario_requested_site_path() === ''
     ? $form_anchor
     : home_url('/' . $form_anchor);
 $has_contact_info = $brand_name !== '' || $address !== '' || ($phone_href !== '' && $phone_number !== '') || $working_hours !== '' || $public_email !== '';

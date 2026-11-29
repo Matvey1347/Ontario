@@ -10,10 +10,9 @@ $is_refundassist_site = $current_host === 'refundassist.info' || $current_host =
 $is_torontorefund_site = $current_host === 'torontorefund.com' || $current_host === 'www.torontorefund.com';
 $is_requested_site = in_array($current_host, ['refundassist.info', 'www.refundassist.info', 'primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true)
     || str_contains($current_host, 'ontarioclaims');
-$uses_homepage_content = ontario_newsite_palette() === 'greenlight' || ontario_is_classic_preview();
-$light_full_name = $uses_homepage_content ? ontario_t('form.light_full_name', [], 'Full Name') : null;
-$light_phone = $uses_homepage_content ? ontario_t('form.light_phone', [], 'Phone Number') : null;
-$light_email = $uses_homepage_content ? ontario_t('form.light_email', [], 'Email Address') : null;
+$full_name_label = ontario_t('form.light_full_name', [], 'Full Name');
+$phone_label = ontario_t('form.light_phone', [], 'Phone Number');
+$email_label = ontario_t('form.light_email', [], 'Email Address');
 $contact_phone = ontario_site_field('phone_number');
 $contact_phone_href = ontario_site_field('phone_href');
 $hero_copy = $is_torontorefund_site
@@ -48,9 +47,9 @@ get_header();
       <input type="hidden" name="utm_content" value="" />
       <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="newsite-hero-form__heading"><strong><?php echo esc_html($is_refundassist_site ? ontario_t('refundassist.form_title', [], 'Get a free consultation') : ($is_torontorefund_site ? ontario_t('torontorefund.newsite.form_title', [], 'Request a Case Review') : ontario_t('hero.form_title', [], 'Request a Case Review'))); ?></strong><span><?php echo esc_html($is_torontorefund_site ? ontario_t('torontorefund.newsite.form_copy', [], 'Share the timeline and records you have. We will explain what can be assessed.') : ontario_t('hero.form_copy', [], 'Tell us what happened for a free initial review.')); ?></span></div>
-      <div class="field"><label for="newsiteQuickName"><?php echo esc_html($light_full_name ?? ontario_t('form.quick_name', [], 'Name')); ?></label><input id="newsiteQuickName" name="name" type="text" autocomplete="name" placeholder="<?php echo esc_attr($light_full_name ?? ontario_t('form.quick_name_placeholder', [], 'Enter first name')); ?>" required /></div>
-      <div class="field"><label for="newsiteQuickPhone"><?php echo esc_html($light_phone ?? ontario_t('form.phone', [], 'Phone number')); ?></label><div class="phone-input"><span class="phone-prefix" aria-hidden="true"><span class="phone-flag">🇨🇦</span> +1</span><div class="phone-number-input"><input id="newsiteQuickPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="<?php echo esc_attr($light_phone ?? ontario_t('form.phone_placeholder_ca', [], '(647) 478-0877')); ?>" maxlength="14" required data-phone-mode="canada" /></div></div></div>
-      <div class="field"><label for="newsiteQuickEmail"><?php echo esc_html($light_email ?? ontario_t('form.email', [], 'Email address')); ?></label><input id="newsiteQuickEmail" name="email" type="email" autocomplete="email" placeholder="<?php echo esc_attr($light_email ?? ontario_t('form.quick_email_placeholder', [], 'Enter your email')); ?>" required /></div>
+      <div class="field"><label for="newsiteQuickName"><?php echo esc_html($full_name_label); ?></label><input id="newsiteQuickName" name="name" type="text" autocomplete="name" placeholder="<?php echo esc_attr($full_name_label); ?>" required /></div>
+      <div class="field"><label for="newsiteQuickPhone"><?php echo esc_html($phone_label); ?></label><div class="phone-input"><span class="phone-prefix" aria-hidden="true"><span class="phone-flag">🇨🇦</span> +1</span><div class="phone-number-input"><input id="newsiteQuickPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="<?php echo esc_attr($phone_label); ?>" maxlength="14" required data-phone-mode="canada" /></div></div></div>
+      <div class="field"><label for="newsiteQuickEmail"><?php echo esc_html($email_label); ?></label><input id="newsiteQuickEmail" name="email" type="email" autocomplete="email" placeholder="<?php echo esc_attr($email_label); ?>" required /></div>
       <div class="field"><label for="newsiteQuickMessage"><?php echo esc_html(ontario_t('form.quick_message', [], 'Message')); ?></label><textarea id="newsiteQuickMessage" name="message" rows="3" placeholder="<?php echo esc_attr(ontario_t('form.quick_message_placeholder', [], 'Briefly describe what happened (amount, dates, platform or wallets)')); ?>" required></textarea></div>
       <?php $contact_consent = ontario_form_contact_consent(); ?>
       <label class="checkbox-field" for="newsiteLossConfirm"><input id="newsiteLossConfirm" name="lossConfirm" type="checkbox" required data-label="<?php echo esc_attr(wp_strip_all_tags($contact_consent)); ?>" /><span><?php echo $contact_consent; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></label>
@@ -116,10 +115,7 @@ get_header();
   <section id="process" class="newsite-section"><div class="container"><div class="newsite-heading"><p class="newsite-kicker"><?php echo esc_html($t('newsite.process.kicker', 'Four-step process')); ?></p><h2><?php echo esc_html($t('newsite.process.title', 'How We Assist With Your Case')); ?></h2></div><ol class="newsite-process-cards"><?php for ($index = 1; $index <= 4; $index++) : ?><li><span aria-hidden="true">0<?php echo esc_html((string) $index); ?></span><h3><?php echo esc_html($t('newsite.process.title_' . $index, '')); ?></h3><p><?php echo esc_html($t('newsite.process.copy_' . $index, '')); ?></p></li><?php endfor; ?></ol></div></section>
   <?php };
 
-  $sections = $uses_homepage_content
-      ? [$fraudTypes, $process, $services, $strip]
-      : [$strip, $services, $fraudTypes, $process];
-  foreach ($sections as $render_section) {
+  foreach ([$fraudTypes, $process, $services, $strip] as $render_section) {
       $render_section();
   }
   ?>
@@ -131,15 +127,6 @@ get_header();
   <?php endif; ?>
 
   <section id="report" class="newsite-section newsite-report"><div class="container split"><div><p class="newsite-kicker"><?php echo esc_html(ontario_t('report.badge', [], 'Forensic report preview')); ?></p><h2 class="section-title"><?php echo esc_html(ontario_t('report.title', [], 'Turn fragmented evidence into a structured investigation file.')); ?></h2><p class="section-copy-wide"><?php echo esc_html(ontario_t('report.copy', [], 'A clear report helps organize the timeline, wallet data, transaction paths, suspected services, case notes, and realistic next-step options.')); ?></p><div class="grid-3"><article class="card"><h3><?php echo esc_html(ontario_t('report.card_path_title', [], 'Transaction path')); ?></h3><p><?php echo esc_html(ontario_t('report.card_path_copy', [], 'Source wallet, intermediary wallets, exchanges, bridges, and destination clusters.')); ?></p></article><article class="card"><h3><?php echo esc_html(ontario_t('report.card_timeline_title', [], 'Evidence timeline')); ?></h3><p><?php echo esc_html(ontario_t('report.card_timeline_copy', [], 'Chronological structure for transfers, communication, fake platform activity, and reporting history.')); ?></p></article><article class="card"><h3><?php echo esc_html(ontario_t('report.card_notes_title', [], 'Actionable notes')); ?></h3><p><?php echo esc_html(ontario_t('report.card_notes_copy', [], 'Practical next steps based on the findings, not generic promises or pressure tactics.')); ?></p></article></div></div><aside class="report" aria-label="<?php echo esc_attr(ontario_t('site.sample_report', [], 'Sample report')); ?>"><div class="report-header"><strong><?php echo esc_html(ontario_t('report.header_title', [], 'Sample Tracing Report')); ?></strong><span><?php echo esc_html(ontario_t('report.header_preview', [], 'Preview')); ?></span></div><div class="report-body"><div class="report-row"><small><?php echo esc_html(ontario_t('report.case_id', [], 'Case ID')); ?></small><div class="hash">OR-CA-2026-0418</div></div><div class="report-row"><small><?php echo esc_html(ontario_t('report.scam_type', [], 'Scam type')); ?></small><div><?php echo esc_html(ontario_t('report.value_scam_type', [], 'Crypto investment platform')); ?></div></div><div class="report-row"><small><?php echo esc_html(ontario_t('report.source_tx', [], 'Source TX')); ?></small><div class="hash">0x49d7...a81c9f7b2e</div></div><div class="report-row"><small><?php echo esc_html(ontario_t('report.path', [], 'Observed path')); ?></small><div><?php echo esc_html(ontario_t('report.value_path', [], 'Victim wallet → intermediary wallets → mixer exposure → exchange deposit cluster')); ?></div></div><div class="report-row"><small><?php echo esc_html(ontario_t('report.findings', [], 'Findings')); ?></small><div><?php echo esc_html(ontario_t('report.value_findings', [], 'Multiple linked wallets identified. Further documentation recommended before institutional outreach.')); ?></div></div></div></aside></div>
-  <?php if (ontario_is_classic_preview()) : ?>
-    <div class="container">
-      <img class="newsite-report-art"
-        src="<?php echo esc_url(ontario_theme_asset_uri('assets/images/hero-forensic-dashboard.webp')); ?>"
-        srcset="<?php echo esc_url(ontario_theme_asset_uri('assets/images/hero-forensic-dashboard-480.webp')); ?> 480w, <?php echo esc_url(ontario_theme_asset_uri('assets/images/hero-forensic-dashboard-960.webp')); ?> 960w, <?php echo esc_url(ontario_theme_asset_uri('assets/images/hero-forensic-dashboard.webp')); ?> 1448w"
-        sizes="(max-width: 720px) calc(100vw - 40px), 420px"
-        alt="" width="1448" height="1086" loading="lazy" decoding="async" />
-    </div>
-  <?php endif; ?>
   </section>
 
 

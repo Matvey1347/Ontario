@@ -152,8 +152,8 @@ if (! function_exists('ontario_uses_newsite_design')) {
             return false;
         }
 
-        return ontario_uses_light_green_palette()
-            || in_array(ontario_requested_site_path(), ['newsite1', 'newsite2', 'newsite4'], true)
+        return in_array(ontario_requested_site_path(), ['', 'success'], true)
+            || ontario_legal_page_key() !== ''
             || ontario_site_field('homepage_design', '') === 'newsite';
     }
 }
@@ -497,17 +497,13 @@ add_filter('body_class', static function (array $classes): array {
 
     if (ontario_uses_newsite_design()) {
         $classes[] = 'ontario-newsite';
-        $palette = function_exists('ontario_newsite_palette') ? ontario_newsite_palette() : 'green';
-        $classes[] = 'ontario-design-' . $palette;
+        $classes[] = 'ontario-design-classic-blue';
     }
 
     $site_host = strtolower((string) (wp_parse_url(home_url('/'), PHP_URL_HOST) ?: ''));
     $is_ontarioclaims_site = str_contains($site_host, 'ontarioclaims');
     if ($site_host === 'refundassist.info' || $site_host === 'www.refundassist.info') {
         $classes[] = 'refundassist-site';
-    }
-    if (ontario_is_classic_preview()) {
-        $classes[] = 'ontario-classic-preview';
     }
     if ($is_ontarioclaims_site || in_array($site_host, ['refundassist.info', 'www.refundassist.info', 'primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true)) {
         $classes[] = 'ontario-sticky-contact-site';
@@ -531,17 +527,6 @@ function ontario_requested_site_path(): string
     return $request_path;
 }
 
-function ontario_is_classic_preview(): bool
-{
-    return ontario_requested_site_path() === 'newsite1';
-}
-
-function ontario_uses_light_green_palette(): bool
-{
-    return in_array(ontario_requested_site_path(), ['', 'success'], true)
-        || ontario_legal_page_key() !== '';
-}
-
 add_action('template_redirect', static function (): void {
     if (is_admin()) {
         return;
@@ -550,16 +535,7 @@ add_action('template_redirect', static function (): void {
     $request_path = ontario_requested_site_path();
 
     if (in_array($request_path, ['newsite1', 'newsite2', 'newsite3', 'newsite4'], true)) {
-        global $wp_query;
-
-        if ($wp_query instanceof WP_Query) {
-            $wp_query->is_404 = false;
-            $wp_query->is_home = false;
-            $wp_query->is_front_page = true;
-        }
-
-        status_header(200);
-        include get_template_directory() . '/front-page.php';
+        wp_safe_redirect(home_url('/'), 301);
         exit;
     }
 
@@ -585,22 +561,6 @@ add_action('template_redirect', static function (): void {
     include get_template_directory() . '/page-success.php';
     exit;
 });
-
-if (! function_exists('ontario_newsite_palette')) {
-    function ontario_newsite_palette(): string
-    {
-        if (ontario_uses_light_green_palette()) {
-            return 'greenlight';
-        }
-
-        return match (ontario_requested_site_path()) {
-            'newsite1' => 'classic-blue',
-            'newsite2' => 'blue',
-            'newsite4' => 'navy',
-            default => 'green',
-        };
-    }
-}
 
 add_filter('document_title_parts', static function (array $parts): array {
     if (is_front_page() && ontario_uses_newsite_design()) {
@@ -675,21 +635,13 @@ add_action('wp_enqueue_scripts', static function (): void {
                 is_readable($newsite_css_path) ? (string) filemtime($newsite_css_path) : $version
             );
 
-            $palette_file = match (ontario_newsite_palette()) {
-                'greenlight' => 'newsite-greenlight.css',
-                'classic-blue' => 'newsite-classic-blue.css',
-                'blue', 'navy' => 'newsite-palettes.css',
-                default => null,
-            };
-            if ($palette_file !== null) {
-                $palette_path = '/assets/css/' . $palette_file;
-                wp_enqueue_style(
-                    'ontario-newsite-palettes',
-                    $theme_uri . $palette_path,
-                    ['ontario-newsite'],
-                    is_readable($theme_dir . $palette_path) ? (string) filemtime($theme_dir . $palette_path) : $version
-                );
-            }
+            $palette_path = '/assets/css/newsite-classic-blue.css';
+            wp_enqueue_style(
+                'ontario-newsite-palettes',
+                $theme_uri . $palette_path,
+                ['ontario-newsite'],
+                is_readable($theme_dir . $palette_path) ? (string) filemtime($theme_dir . $palette_path) : $version
+            );
         } else {
             wp_register_style('ontario-theme', false, [], $version);
             wp_enqueue_style('ontario-theme');

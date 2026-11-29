@@ -625,21 +625,7 @@ HTML;
             return 'https';
         }
 
-        // All configured visitor-facing domains are HTTPS-only. Keep HTTP only
-        // for local development where no TLS endpoint exists.
-        return $this->is_local_request_host($this->get_request_host_raw()) ? 'http' : 'https';
-    }
-
-    private function is_local_request_host(string $host): bool
-    {
-        $host = strtolower(trim($host));
-        $host = preg_replace('/:\\d+$/', '', $host) ?: $host;
-
-        if (in_array($host, ['', 'localhost', '::1', '127.0.0.1'], true) || str_ends_with($host, '.localhost') || str_ends_with($host, '.test')) {
-            return true;
-        }
-
-        return filter_var($host, FILTER_VALIDATE_IP) !== false;
+        return 'http';
     }
 
     private function defaults(): array

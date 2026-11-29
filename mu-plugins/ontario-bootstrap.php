@@ -17,13 +17,13 @@ const ONTARIO_BOOTSTRAP_VERSION = '1.1.1';
  *
  * This runs while must-use plugins are loaded, before regular plugins and
  * their remote anti-fraud checks. It is limited to the public landing
- * routes and anonymous visitors: admin previews, logged-in users, display
+ * page and anonymous visitors: admin previews, logged-in users, display
  * preferences and functional query strings always use WordPress normally.
  * Attribution parameters are not rendered server-side, so they can share the
  * canonical cached document; the form reads them from location.search.
  */
 const ONTARIO_PAGE_CACHE_TTL = 300;
-const ONTARIO_PAGE_CACHE_VERSION = '2';
+const ONTARIO_PAGE_CACHE_VERSION = '4';
 
 function ontario_page_cache_directory(): string
 {
@@ -74,7 +74,7 @@ function ontario_page_cache_request_key(): string
     // of its normal utility functions.
     $path = (string) parse_url($request_uri, PHP_URL_PATH);
 
-    if (! in_array($path, ['', '/', '/newsite1', '/newsite1/', '/newsite2', '/newsite2/', '/newsite3', '/newsite3/', '/newsite4', '/newsite4/'], true)) {
+    if (! in_array($path, ['', '/'], true)) {
         return '';
     }
 
