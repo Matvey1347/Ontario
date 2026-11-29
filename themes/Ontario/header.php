@@ -110,7 +110,7 @@ $header_cta_href = $has_local_sections
             </div>
           </div>
         <?php endif; ?>
-        <?php if ($phone_href !== '' && $phone_number !== '') : ?>
+        <?php if (! $is_phone_cta_site && $phone_href !== '' && $phone_number !== '') : ?>
           <a class="phone" href="tel:<?php echo esc_attr($phone_href); ?>"><?php echo esc_html($phone_number); ?></a>
         <?php endif; ?>
         <?php if ($is_phone_cta_site && $phone_href !== '' && $phone_number !== '') : ?>

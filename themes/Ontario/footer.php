@@ -17,7 +17,7 @@ $current_host = strtolower((string) (wp_parse_url(home_url('/'), PHP_URL_HOST) ?
 $is_refundassist_site = $current_host === 'refundassist.info' || $current_host === 'www.refundassist.info';
 $is_primeadvisory_site = in_array($current_host, ['primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true);
 $is_ontarioclaims_site = str_contains($current_host, 'ontarioclaims');
-$is_sticky_contact_site = ontario_is_classic_preview() || $is_refundassist_site || $is_primeadvisory_site || $is_ontarioclaims_site;
+$is_sticky_contact_site = $is_refundassist_site || $is_primeadvisory_site || $is_ontarioclaims_site;
 $form_anchor = '#' . ontario_primary_form_anchor();
 $form_url = in_array(ontario_requested_site_path(), ['newsite1', 'newsite2', 'newsite3', 'newsite4'], true)
     ? $form_anchor

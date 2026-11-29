@@ -148,12 +148,12 @@ if (! function_exists('ontario_success_page_url')) {
 if (! function_exists('ontario_uses_newsite_design')) {
     function ontario_uses_newsite_design(): bool
     {
-        if (is_admin() || ontario_is_classic_preview()) {
+        if (is_admin()) {
             return false;
         }
 
         return ontario_uses_light_green_palette()
-            || in_array(ontario_requested_site_path(), ['newsite2', 'newsite4'], true)
+            || in_array(ontario_requested_site_path(), ['newsite1', 'newsite2', 'newsite4'], true)
             || ontario_site_field('homepage_design', '') === 'newsite';
     }
 }
@@ -513,7 +513,7 @@ add_filter('body_class', static function (array $classes): array {
     if (ontario_is_classic_preview()) {
         $classes[] = 'ontario-classic-preview';
     }
-    if ((ontario_is_classic_preview() && ontario_site_field('phone_href') !== '' && ontario_site_field('phone_number') !== '') || $is_ontarioclaims_site || in_array($site_host, ['refundassist.info', 'www.refundassist.info', 'primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true)) {
+    if ($is_ontarioclaims_site || in_array($site_host, ['refundassist.info', 'www.refundassist.info', 'primeadvisorycanada.info', 'www.primeadvisorycanada.info'], true)) {
         $classes[] = 'ontario-sticky-contact-site';
     }
 
@@ -598,6 +598,7 @@ if (! function_exists('ontario_newsite_palette')) {
         }
 
         return match (ontario_requested_site_path()) {
+            'newsite1' => 'classic-blue',
             'newsite2' => 'blue',
             'newsite4' => 'navy',
             default => 'green',
@@ -677,6 +678,7 @@ add_action('wp_enqueue_scripts', static function (): void {
 
             $palette_file = match (ontario_newsite_palette()) {
                 'greenlight' => 'newsite-greenlight.css',
+                'classic-blue' => 'newsite-classic-blue.css',
                 'blue', 'navy' => 'newsite-palettes.css',
                 default => null,
             };
@@ -689,13 +691,6 @@ add_action('wp_enqueue_scripts', static function (): void {
                     is_readable($theme_dir . $palette_path) ? (string) filemtime($theme_dir . $palette_path) : $version
                 );
             }
-        } elseif (ontario_is_classic_preview()) {
-            wp_enqueue_style(
-                'ontario-theme',
-                $theme_uri . '/assets/css/styles.css',
-                [],
-                is_readable($theme_css_path) ? (string) filemtime($theme_css_path) : $version
-            );
         } else {
             wp_register_style('ontario-theme', false, [], $version);
             wp_enqueue_style('ontario-theme');
