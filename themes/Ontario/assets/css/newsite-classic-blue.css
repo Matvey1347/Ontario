@@ -81,19 +81,6 @@ body.ontario-design-classic-blue.ontario-sticky-contact-site .sticky-contact-cta
 body.ontario-design-classic-blue .newsite-call-prompt { color: #b5cae0; }
 body.ontario-design-classic-blue .newsite-call-prompt a { color: #80deff; }
 
-.ontario-design-classic-blue .newsite-proof-under-form .newsite-trust-badges {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-}
-
-.ontario-design-classic-blue .newsite-proof-under-form .newsite-trust-badges li {
-  min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 .ontario-design-classic-blue :is(.legal-page, .success-page) {
   background: radial-gradient(ellipse at 14% 20%, #234e69, transparent 65%),
     linear-gradient(120deg, #142945, #192d50 48%, #102e40);

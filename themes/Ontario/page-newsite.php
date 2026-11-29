@@ -56,7 +56,9 @@ get_header();
       <button class="btn btn-primary" type="submit"><?php echo esc_html($is_requested_site ? ontario_t('hero.request_free_case_review', [], 'Request Free Case Review') : ontario_t('hero.form_submit', [], 'Get A Free Consultation')); ?></button>
       <?php if ($is_requested_site && $contact_phone !== '' && $contact_phone_href !== '') : ?><p class="newsite-call-prompt"><?php echo esc_html(ontario_t('phone.tap_to_call_prefix', [], 'or tap to call')); ?> <a href="tel:<?php echo esc_attr($contact_phone_href); ?>"><?php echo esc_html($contact_phone); ?></a></p><?php endif; ?>
     </form>
-    <?php if (! $is_torontorefund_site) : ?><div class="newsite-proof-under-form"><ul class="newsite-trust-badges"><?php for ($trust_badge_index = 1; $trust_badge_index <= 4; $trust_badge_index++) : ?><li><?php echo esc_html(ontario_t('newsite.hero.trust_' . $trust_badge_index, [], '')); ?></li><?php endfor; ?></ul></div><?php endif; ?>
+    <?php if (! $is_torontorefund_site) : ?>
+      <?php get_template_part('template-parts/trust-badges'); ?>
+    <?php endif; ?>
   </div>
   <?php if (! $is_torontorefund_site) : ?>
     <section class="newsite-hero-testimonials testimonial-carousel" data-testimonial-carousel aria-label="<?php echo esc_attr(ontario_t('testimonials.aria_label', [], 'Client testimonials')); ?>">
@@ -67,7 +69,7 @@ get_header();
   </div>
   <?php if ($is_torontorefund_site) : ?>
     <div class="container torontorefund-proofbar">
-      <ul class="newsite-trust-badges"><?php for ($trust_badge_index = 1; $trust_badge_index <= 4; $trust_badge_index++) : ?><li><?php echo esc_html(ontario_t('newsite.hero.trust_' . $trust_badge_index, [], '')); ?></li><?php endfor; ?></ul>
+      <?php get_template_part('template-parts/trust-badges'); ?>
       <ul class="newsite-benefits" aria-label="<?php echo esc_attr(ontario_t('site.trust_signals', [], 'Trust signals')); ?>"><?php for ($benefit_index = 1; $benefit_index <= 3; $benefit_index++) : ?><li><?php echo esc_html(ontario_t('newsite.hero.benefit_' . $benefit_index, [], '')); ?></li><?php endfor; ?></ul>
     </div>
   <?php endif; ?>

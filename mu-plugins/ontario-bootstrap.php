@@ -23,7 +23,7 @@ const ONTARIO_BOOTSTRAP_VERSION = '1.1.1';
  * canonical cached document; the form reads them from location.search.
  */
 const ONTARIO_PAGE_CACHE_TTL = 300;
-const ONTARIO_PAGE_CACHE_VERSION = '7';
+const ONTARIO_PAGE_CACHE_VERSION = '9';
 
 function ontario_page_cache_directory(): string
 {
