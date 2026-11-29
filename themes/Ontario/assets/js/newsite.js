@@ -59,15 +59,61 @@
   function initMenu() {
     const nav = document.getElementById('nav');
     const button = document.getElementById('menuBtn');
-    if (!nav || !button) return;
+    const links = nav?.querySelector('.nav-links');
+    if (!links || !button) return;
+    const close = () => {
+      nav.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    };
     button.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
     });
-    nav.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      button.setAttribute('aria-expanded', 'false');
-    }));
+    links.addEventListener('click', (event) => {
+      if (event.target.closest('a')) close();
+    });
+    document.addEventListener('click', (event) => {
+      if (!button.contains(event.target) && !links.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        close();
+        button.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function initAnchorNavigation() {
+    const landing = document.querySelector('.newsite-page');
+    if (!landing) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href*="#"]');
+      if (!link || link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+      const target = document.getElementById(url.hash.slice(1));
+      if (!target || !landing.contains(target)) return;
+
+      event.preventDefault();
+      // Resolve deferred section heights before computing the scroll destination.
+      const section = target.closest('.newsite-page > section');
+      if (section && !section.classList.contains('newsite-hero')) {
+        for (const child of landing.children) {
+          if (child.matches('section:not(.newsite-hero)')) child.classList.add('is-anchor-path');
+          if (child === section) break;
+        }
+      }
+      if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+      if (event.detail === 0) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const top = window.scrollY + target.getBoundingClientRect().top - margin;
+      window.scrollTo({ top, left: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    });
   }
 
   function initLanguageSwitcher() {
@@ -261,5 +307,5 @@
     submit();
   });
   previous?.addEventListener('click', () => { if (step) { step -= 1; update(); } });
-  initHeroBenefits(); preserveAttribution(form); initQuickForm(); initTestimonialCarousels(); initMenu(); initLanguageSwitcher(); update();
+  initHeroBenefits(); preserveAttribution(form); initQuickForm(); initTestimonialCarousels(); initMenu(); initAnchorNavigation(); initLanguageSwitcher(); update();
 })();
