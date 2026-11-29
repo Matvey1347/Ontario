@@ -139,6 +139,15 @@ final class OSM_Current_Site
     public function get_logo_url(): string
     {
         $site = $this->get_site();
+        $brand = sanitize_title((string) ($site['company_name'] ?? ''));
+        $domain = $this->sites->normalize_host((string) ($site['primary_domain'] ?? ''));
+        $logo = $this->get_packaged_brand_asset($brand, 'logo')
+            ?: $this->get_packaged_brand_asset($domain, 'logo');
+
+        if ($logo !== '') {
+            return $logo;
+        }
+
         $logo_id = (int) ($site['logo_id'] ?? 0);
 
         if ($logo_id > 0) {
@@ -523,6 +532,12 @@ HTML;
     private function get_favicon_url(): string
     {
         $site = $this->get_site();
+        $domain = $this->sites->normalize_host((string) ($site['primary_domain'] ?? ''));
+        $icon = $this->get_packaged_brand_asset($domain, 'icon');
+        if ($icon !== '') {
+            return $icon;
+        }
+
         $favicon_id = (int) ($site['favicon_id'] ?? 0);
 
         if ($favicon_id > 0) {
@@ -555,6 +570,20 @@ HTML;
         $defaults = $this->defaults();
 
         return $this->use_current_origin_for_local_asset((string) ($defaults['favicon_url'] ?? ''));
+    }
+
+    private function get_packaged_brand_asset(string $name, string $kind): string
+    {
+        if ($name === '' || sanitize_file_name($name) !== $name) {
+            return '';
+        }
+
+        $path = 'assets/branding/' . $name . '-' . $kind . '.png';
+        if (! is_file(OSM_PLUGIN_PATH . $path)) {
+            return '';
+        }
+
+        return $this->use_current_origin_for_local_asset(plugins_url($path, OSM_PLUGIN_PATH . 'ontario-plugin.php'));
     }
 
     private function use_current_origin_for_local_asset(string $url): string

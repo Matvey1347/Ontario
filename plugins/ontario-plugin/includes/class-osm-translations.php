@@ -128,6 +128,7 @@ final class OSM_Translations
         $this->current_site = $current_site;
 
         add_action('template_redirect', [$this, 'maybe_handle_language_switch'], 1);
+        add_action('send_headers', [$this, 'prevent_language_preference_caching']);
         add_filter('language_attributes', [$this, 'filter_language_attributes'], 20, 2);
     }
 
@@ -280,6 +281,11 @@ final class OSM_Translations
             return $this->current_language;
         }
 
+        if (! empty($site['default_language_raw'])) {
+            $this->current_language = $effective['default_language'];
+            return $this->current_language;
+        }
+
         $browser = $this->detect_browser_language($enabled);
         if ($browser !== '') {
             $this->current_language = $browser;
@@ -427,9 +433,19 @@ final class OSM_Translations
         }
 
         $this->set_language_cookie($site, $language);
-        $target = remove_query_arg(self::QUERY_ARG, $this->current_full_url());
-        wp_safe_redirect($target);
+        nocache_headers();
+        wp_safe_redirect($this->current_url_without_language());
         exit;
+    }
+
+    public function prevent_language_preference_caching(): void
+    {
+        if (! is_admin()
+            && str_contains((string) ($_SERVER['HTTP_COOKIE'] ?? ''), 'ontario_language_')
+            && isset($_COOKIE[$this->language_cookie_name($this->current_site->get_site())])
+        ) {
+            nocache_headers();
+        }
     }
 
     public function filter_language_attributes(string $output, string $doctype): string
@@ -668,16 +684,12 @@ final class OSM_Translations
 
     private function current_url_without_language(): string
     {
-        return remove_query_arg(self::QUERY_ARG, $this->current_full_url());
-    }
-
-    private function current_full_url(): string
-    {
-        $scheme = is_ssl() ? 'https' : 'http';
-        $host = isset($_SERVER['HTTP_HOST']) ? wp_unslash((string) $_SERVER['HTTP_HOST']) : wp_parse_url(home_url('/'), PHP_URL_HOST);
         $uri = isset($_SERVER['REQUEST_URI']) ? wp_unslash((string) $_SERVER['REQUEST_URI']) : '/';
+        if (! str_starts_with($uri, '/') || str_starts_with($uri, '//')) {
+            return '/';
+        }
 
-        return $scheme . '://' . $host . $uri;
+        return remove_query_arg(self::QUERY_ARG, $uri);
     }
 
     private function iso2_to_flag(string $iso2): string

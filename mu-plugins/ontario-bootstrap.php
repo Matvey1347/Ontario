@@ -23,7 +23,7 @@ const ONTARIO_BOOTSTRAP_VERSION = '1.1.1';
  * canonical cached document; the form reads them from location.search.
  */
 const ONTARIO_PAGE_CACHE_TTL = 300;
-const ONTARIO_PAGE_CACHE_VERSION = '4';
+const ONTARIO_PAGE_CACHE_VERSION = '6';
 
 function ontario_page_cache_directory(): string
 {
@@ -79,13 +79,11 @@ function ontario_page_cache_request_key(): string
     }
 
     $cookies = (string) ($_SERVER['HTTP_COOKIE'] ?? '');
-    if (preg_match('/(?:^|;\\s*)(?:wordpress_logged_in_|wordpress_sec_|wp-postpass_|comment_author_|ontario_display_preference)/i', $cookies) === 1) {
+    if (preg_match('/(?:^|;\\s*)(?:wordpress_logged_in_|wordpress_sec_|wp-postpass_|comment_author_|ontario_display_preference|ontario_language_)/i', $cookies) === 1) {
         return '';
     }
 
     $query = (string) parse_url($request_uri, PHP_URL_QUERY);
-    $language = '';
-
     if ($query !== '') {
         parse_str($query, $parameters);
         $attribution_parameters = [
@@ -93,13 +91,8 @@ function ontario_page_cache_request_key(): string
             'mc_eid', 'msclkid', 'ttclid', 'wbraid', 'yclid',
         ];
 
-        foreach ($parameters as $name => $value) {
+        foreach (array_keys($parameters) as $name) {
             $name = strtolower((string) $name);
-
-            if ($name === 'ontario_lang' && is_string($value) && preg_match('/^[a-z]{2}$/', $value) === 1) {
-                $language = $value;
-                continue;
-            }
 
             if (str_starts_with($name, 'utm_') || in_array($name, $attribution_parameters, true)) {
                 continue;
@@ -116,6 +109,11 @@ function ontario_page_cache_request_key(): string
         return '';
     }
 
+    // Keep the order of supported browser languages without caching arbitrary headers.
+    $accept_language = strtolower((string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''));
+    preg_match_all('/(?:^|,)\s*(en|fr|pl|ru)(?![a-z])/', $accept_language, $languages);
+    $language = implode(',', array_unique($languages[1]));
+
     // The scheme and cache version are part of the key. Without the scheme an
     // HTTP-rendered document can be served to HTTPS visitors and make its
     // scripts and styles fail as mixed content.
@@ -130,7 +128,7 @@ function ontario_page_cache_file(string $key): string
 function ontario_page_cache_send_headers(string $body): void
 {
     header('Cache-Control: public, max-age=60, stale-while-revalidate=300');
-    header('Vary: Accept-Encoding');
+    header('Vary: Accept-Encoding, Accept-Language, Cookie');
     header('X-Ontario-Page-Cache: HIT');
     header('ETag: "' . md5($body) . '"');
 }
@@ -215,7 +213,7 @@ add_action('template_redirect', static function (): void {
         }
 
         header('Cache-Control: public, max-age=60, stale-while-revalidate=300');
-        header('Vary: Accept-Encoding');
+        header('Vary: Accept-Encoding, Accept-Language, Cookie');
         header('X-Ontario-Page-Cache: MISS');
 
         return $body;

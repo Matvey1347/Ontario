@@ -28,7 +28,7 @@ body.ontario-newsite::after { animation:none; }
   body.ontario-newsite .site-header .phone-cta-pulse span[aria-hidden="true"] { font-size:12px; }
 }
 @media (max-width:380px) {
-  body.ontario-newsite .site-header .brand img { width:92px; }
+  body.ontario-newsite .site-header .brand img { width:150px; }
   body.ontario-newsite .site-header .nav-actions { gap:4px; }
   body.ontario-sticky-contact-site .site-header .phone-cta-pulse,
   body.refundassist-site .site-header .phone-cta-pulse { display:inline-flex; min-height:34px; padding:4px 5px; gap:2px; font-size:9px; }

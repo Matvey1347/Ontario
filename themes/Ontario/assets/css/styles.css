@@ -154,6 +154,7 @@ body.admin-bar .site-header {
 
 .brand img {
   width: 178px;
+  max-width: 100%;
   height: auto;
   /* aspect-ratio: 300 / 35; */
   filter: drop-shadow(0 8px 26px rgba(77, 227, 255, 0.12));
