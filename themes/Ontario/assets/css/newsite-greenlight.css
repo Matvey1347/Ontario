@@ -81,19 +81,7 @@ body.ontario-design-greenlight .newsite-hero-form .phone-input { border-color:#d
 body.ontario-design-greenlight .newsite-hero-form input:focus,
 body.ontario-design-greenlight .newsite-hero-form textarea:focus { outline-color:#4f965e; }
 body.ontario-design-greenlight .newsite-hero-form .phone-prefix { color:#2b4031; }
-body.ontario-design-greenlight .newsite-hero-form .phone-number-input {
-  min-height:0;
-  padding:0;
-  border:0;
-  background:transparent;
-}
-body.ontario-design-greenlight .newsite-hero-form .phone-input input[type="tel"] {
-  margin:0;
-  padding:0;
-  min-height:48px;
-  color:#000;
-  -webkit-text-fill-color:currentColor;
-}
+body.ontario-design-greenlight .newsite-hero-form .phone-input input[type="tel"] { color:#000; }
 body.ontario-design-greenlight .newsite-hero-form input:is([type="text"], [type="email"], [type="tel"])::placeholder {
   color:rgba(29,48,37,.65);
   -webkit-text-fill-color:currentColor;
@@ -101,7 +89,7 @@ body.ontario-design-greenlight .newsite-hero-form input:is([type="text"], [type=
 }
 body.ontario-design-greenlight .newsite-section--soft,
 body.ontario-design-greenlight .newsite-actions-section { background:#eff5ee; border-color:#dce8dc; }
-body.ontario-design-greenlight .newsite-checklist li { border:1px solid #d9e7da; background:#fff; color:#405b47; }
+body.ontario-design-greenlight .newsite-checklist li { border-color:#d9e7da; background:#fff; color:#405b47; }
 body.ontario-design-greenlight .newsite-contact { background:linear-gradient(120deg,#e8f1e7,#f5f9f3); border-color:#d9e7da; }
 body.ontario-design-greenlight .newsite-contact p:not(.newsite-kicker),
 body.ontario-design-greenlight .newsite-contact__info .check-list li { color:#4c6652; }
@@ -156,42 +144,15 @@ body.ontario-design-greenlight .site-footer .footer-links a { color:#f1f7ee; }
 body.ontario-design-greenlight .site-footer .footer-bottom { border-color:rgba(199,226,197,.22); }
 body.ontario-design-greenlight .site-footer .refundassist-disclosure { border-color:rgba(199,226,197,.2); }
 
-/* Newsite 3 final polish: compact hero label, green accents and readable sections. */
-body.ontario-design-greenlight .newsite-hero .newsite-kicker {
-  display:inline-flex;
-  justify-self:start;
-  align-self:start;
-  width:fit-content;
-  max-width:100%;
-  box-sizing:border-box;
-  white-space:normal;
-  gap:12px;
-}
-body.ontario-design-greenlight .newsite-hero .newsite-kicker::before {
-  width:14px;
-  height:14px;
-  min-width:14px;
-  flex:0 0 14px;
-  border-radius:50%;
-}
-body.ontario-design-greenlight .newsite-hero-testimonials .testimonial-carousel__dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#b7cdb9;
-}
-body.ontario-design-greenlight .newsite-hero-testimonials .testimonial-carousel__dot.is-active {
-  width:17px;
-  border-radius:999px;
-  background:#4f965e;
-}
+body.ontario-design-greenlight .newsite-hero-testimonials .testimonial-carousel__dot { background:#b7cdb9; }
+body.ontario-design-greenlight .newsite-hero-testimonials .testimonial-carousel__dot.is-active { background:#4f965e; }
 body.ontario-design-greenlight .newsite-hero-testimonials .testimonial-carousel__button {
   border-color:#c9ddca;
   background:#f5faf4;
   color:#397c4a;
 }
 body.ontario-design-greenlight .newsite-official-note {
-  border-left:4px solid #4f965e;
+  border-left-color:#4f965e;
   border-radius:0 7px 7px 0;
   background:#e8f2e7;
   color:#304d36;

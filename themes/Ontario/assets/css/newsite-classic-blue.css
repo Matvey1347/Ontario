@@ -10,12 +10,18 @@
   to { transform: translate3d(3%, 2%, 0) rotate(1deg); }
 }
 
+body.ontario-classic-preview .site-header .brand img {
+  filter: none;
+}
+
+body.ontario-classic-preview .site-header :is(.btn-primary, .mobile-menu-btn) {
+  box-shadow: none;
+}
+
 .ontario-classic-preview .site-header .mobile-menu-btn {
-  flex-shrink: 0;
   background: #183451;
   border-color: #81bad8;
   color: #fff;
-  font-size: 18px;
 }
 
 .ontario-classic-preview .site-header .mobile-menu-btn:focus-visible {
@@ -23,11 +29,8 @@
   outline-offset: 2px;
 }
 
-.ontario-classic-preview .newsite-hero-form .phone-input input[type="tel"] {
-  margin: 0;
-  padding: 0;
+body.ontario-classic-preview .newsite-hero-form .phone-input input[type="tel"] {
   color: var(--text);
-  -webkit-text-fill-color: currentColor;
 }
 
 .ontario-classic-preview .checkbox-field input:not(:checked) {
@@ -69,14 +72,6 @@ body.ontario-classic-preview.ontario-sticky-contact-site .sticky-contact-cta {
     radial-gradient(circle, rgba(126,221,255,.18) 1px, transparent 1.6px) 0 0 / 38px 38px;
 }
 
-.ontario-classic-preview .newsite-hero .newsite-kicker {
-  width: fit-content;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-.ontario-classic-preview .newsite-hero .newsite-kicker::before { flex: 0 0 14px; }
-.ontario-classic-preview .newsite-hero-form .phone-number-input { min-height: 0; padding: 0; }
 .ontario-classic-preview .newsite-hero-form input::placeholder {
   color: #a5b9ce;
   -webkit-text-fill-color: currentColor;

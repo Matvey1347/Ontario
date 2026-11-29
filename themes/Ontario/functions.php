@@ -161,10 +161,6 @@ if (! function_exists('ontario_uses_newsite_design')) {
 if (! function_exists('ontario_site_display_mode')) {
     function ontario_site_display_mode(): string
     {
-        if (ontario_is_classic_preview()) {
-            return 'full';
-        }
-
         $mode = sanitize_key(ontario_site_field('display_mode', 'full'));
 
         return in_array($mode, ['full', 'simple', 'choice'], true) ? $mode : 'full';
@@ -636,6 +632,10 @@ add_action('wp_enqueue_scripts', static function (): void {
     $version = $theme->get('Version') ?: '1.0.0';
     $theme_uri = ontario_theme_asset_uri();
     $theme_dir = get_template_directory();
+    $theme_css_path = $theme_dir . '/assets/css/styles.css';
+    // A completed upload must get a different URL from an empty or partial file.
+    $theme_css_hash = is_readable($theme_css_path) ? hash_file('sha256', $theme_css_path) : false;
+    $theme_css_version = $theme_css_hash !== false ? substr($theme_css_hash, 0, 16) : $version;
     $is_front_page = is_front_page();
     $is_newsite_page = ontario_uses_newsite_design();
     $script_host = strtolower((string) (wp_parse_url(home_url('/'), PHP_URL_HOST) ?: ''));
@@ -653,7 +653,6 @@ add_action('wp_enqueue_scripts', static function (): void {
     }
 
     if ($is_front_page || $is_newsite_page) {
-        $theme_css_path = $theme_dir . '/assets/css/styles.css';
         if ($is_newsite_page) {
             $newsite_css_path = $theme_dir . '/assets/css/newsite.css';
 
@@ -666,7 +665,7 @@ add_action('wp_enqueue_scripts', static function (): void {
                 'ontario-theme',
                 $theme_uri . '/assets/css/styles.css',
                 [],
-                is_readable($theme_css_path) ? (string) filemtime($theme_css_path) : $version
+                $theme_css_version
             );
 
             wp_enqueue_style(
@@ -714,7 +713,7 @@ add_action('wp_enqueue_scripts', static function (): void {
             'ontario-theme',
             $theme_uri . '/assets/css/styles.css',
             [],
-            file_exists($theme_dir . '/assets/css/styles.css') ? (string) filemtime($theme_dir . '/assets/css/styles.css') : $version
+            $theme_css_version
         );
 
         if ($site_display_mode !== 'full') {

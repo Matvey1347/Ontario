@@ -363,3 +363,51 @@ body[class*="ontario-design-"] .site-header .mobile-menu-btn:focus-visible {
   outline:2px solid #fff;
   outline-offset:2px;
 }
+
+/* Shared layout for the homepage and its classic blue preview. */
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-hero .newsite-kicker {
+  justify-self:start;
+  align-self:start;
+  width:fit-content;
+  max-width:100%;
+  box-sizing:border-box;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-hero .newsite-kicker::before {
+  flex:0 0 14px;
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-hero-form .phone-number-input {
+  min-height:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-hero-form .phone-input input[type="tel"] {
+  margin:0;
+  padding:0;
+  min-height:48px;
+  -webkit-text-fill-color:currentColor;
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-hero-testimonials .testimonial-carousel__dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-hero-testimonials .testimonial-carousel__dot.is-active {
+  width:17px;
+  border-radius:999px;
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-checklist li {
+  border:1px solid var(--line);
+}
+
+body:is(.ontario-design-greenlight, .ontario-classic-preview) .newsite-official-note {
+  border-left-width:4px;
+}
