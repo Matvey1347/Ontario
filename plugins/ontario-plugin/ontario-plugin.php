@@ -3,6 +3,7 @@
  * Plugin Name: Ontario Plugin
  * Description: Multi-domain site profiles, dynamic branding, lead capture, CRM integration, logs.
  * Version: 2.2.0
+ * Requires PHP: 8.0
  * Author: Codex
  */
 

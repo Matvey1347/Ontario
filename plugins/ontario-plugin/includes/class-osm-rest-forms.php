@@ -225,7 +225,8 @@ final class OSM_Rest_Forms
         return $payload;
     }
 
-    private function validate_payload(string $form_key, array $payload): true|string
+    /** @return true|string */
+    private function validate_payload(string $form_key, array $payload): bool|string
     {
         $required = [
             'caseForm' => ['lossAmount', 'transferMethod', 'fullName', 'email', 'phone'],
