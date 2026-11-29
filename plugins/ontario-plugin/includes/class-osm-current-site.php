@@ -7,6 +7,13 @@ if (! defined('ABSPATH')) {
 
 final class OSM_Current_Site
 {
+    private const SHARED_FAVICON_DOMAINS = [
+        'claimadvisory.org',
+        'refundadvisory.org',
+        'refundassist.pro',
+        'recoursplus.com',
+    ];
+
     private OSM_Sites $sites;
     private OSM_Logger $logger;
     private ?array $site = null;
@@ -425,12 +432,13 @@ HTML;
 
     public function render_head_assets(): void
     {
-        $favicon_url = $this->get_favicon_url();
-
-        if ($favicon_url !== '') {
-            echo '<link rel="icon" href="' . esc_url($favicon_url) . '" />' . "\n";
-            echo '<link rel="shortcut icon" href="' . esc_url($favicon_url) . '" />' . "\n";
-            echo '<link rel="apple-touch-icon" href="' . esc_url($favicon_url) . '" />' . "\n";
+        if (! $this->uses_shared_favicon()) {
+            $favicon_url = $this->get_favicon_url();
+            if ($favicon_url !== '') {
+                echo '<link rel="icon" href="' . esc_url($favicon_url) . '" />' . "\n";
+                echo '<link rel="shortcut icon" href="' . esc_url($favicon_url) . '" />' . "\n";
+                echo '<link rel="apple-touch-icon" href="' . esc_url($favicon_url) . '" />' . "\n";
+            }
         }
 
         $tracking = $this->render_tracking_code('head');
@@ -451,9 +459,24 @@ HTML;
 
     public function filter_site_icon_url(string $url, int $size, int $blog_id): string
     {
+        if ($this->uses_shared_favicon()) {
+            $size = in_array($size, [32, 180, 192, 270], true) ? $size : 512;
+            $path = "assets/branding/favicon-{$size}.png";
+
+            return $this->use_current_origin_for_local_asset(plugins_url($path, OSM_PLUGIN_PATH . 'ontario-plugin.php'));
+        }
+
         $favicon_url = $this->get_favicon_url();
 
         return $favicon_url !== '' ? $favicon_url : $url;
+    }
+
+    private function uses_shared_favicon(): bool
+    {
+        $site = $this->get_site();
+        $domain = $this->sites->normalize_host((string) ($site['primary_domain'] ?? ''));
+
+        return in_array($domain, self::SHARED_FAVICON_DOMAINS, true);
     }
 
     public function filter_frontend_url(string $url, string $path, ?string $orig_scheme, ?int $blog_id): string
@@ -532,12 +555,6 @@ HTML;
     private function get_favicon_url(): string
     {
         $site = $this->get_site();
-        $domain = $this->sites->normalize_host((string) ($site['primary_domain'] ?? ''));
-        $icon = $this->get_packaged_brand_asset($domain, 'icon');
-        if ($icon !== '') {
-            return $icon;
-        }
-
         $favicon_id = (int) ($site['favicon_id'] ?? 0);
 
         if ($favicon_id > 0) {
