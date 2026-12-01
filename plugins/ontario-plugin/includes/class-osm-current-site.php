@@ -436,15 +436,6 @@ HTML;
 
     public function render_head_assets(): void
     {
-        if (! $this->uses_shared_favicon()) {
-            $favicon_url = $this->get_favicon_url();
-            if ($favicon_url !== '') {
-                echo '<link rel="icon" href="' . esc_url($favicon_url) . '" />' . "\n";
-                echo '<link rel="shortcut icon" href="' . esc_url($favicon_url) . '" />' . "\n";
-                echo '<link rel="apple-touch-icon" href="' . esc_url($favicon_url) . '" />' . "\n";
-            }
-        }
-
         $tracking = $this->render_tracking_code('head');
 
         if ($tracking !== '') {
@@ -463,32 +454,18 @@ HTML;
 
     public function filter_site_icon_url(string $url, int $size, int $blog_id): string
     {
-        if ($this->uses_shared_favicon()) {
-            $favicon_id = (int) ($this->get_site()['favicon_id'] ?? 0);
-            if ($favicon_id > 0) {
-                $icon = wp_get_attachment_image_url($favicon_id, $size > 0 ? [$size, $size] : 'full');
-                if (is_string($icon) && $icon !== '') {
-                    return $this->use_current_origin_for_local_asset($icon);
-                }
+        $favicon_id = (int) ($this->get_site()['favicon_id'] ?? 0);
+        if ($favicon_id > 0) {
+            $icon = wp_get_attachment_image_url($favicon_id, $size > 0 ? [$size, $size] : 'full');
+            if (is_string($icon) && $icon !== '') {
+                return $this->use_current_origin_for_local_asset($icon);
             }
-
-            $size = in_array($size, [32, 180, 192, 270], true) ? $size : 512;
-            $path = "assets/branding/favicon-{$size}.png";
-
-            return $this->use_current_origin_for_local_asset(plugins_url($path, OSM_PLUGIN_PATH . 'ontario-plugin.php'));
         }
 
-        $favicon_url = $this->get_favicon_url();
+        $size = in_array($size, [32, 180, 192, 270], true) ? $size : 512;
+        $path = "assets/branding/favicon-{$size}.png";
 
-        return $favicon_url !== '' ? $favicon_url : $url;
-    }
-
-    private function uses_shared_favicon(): bool
-    {
-        $site = $this->get_site();
-        $domain = $this->sites->normalize_host((string) ($site['primary_domain'] ?? ''));
-
-        return self::is_orange_domain($domain);
+        return $this->use_current_origin_for_local_asset(plugins_url($path, OSM_PLUGIN_PATH . 'ontario-plugin.php'));
     }
 
     public static function is_orange_domain(string $domain): bool
@@ -567,43 +544,6 @@ HTML;
         $host = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
 
         return $this->sites->normalize_host($host);
-    }
-
-    private function get_favicon_url(): string
-    {
-        $site = $this->get_site();
-        $favicon_id = (int) ($site['favicon_id'] ?? 0);
-
-        if ($favicon_id > 0) {
-            $favicon = wp_get_attachment_image_url($favicon_id, 'full');
-
-            if (is_string($favicon) && $favicon !== '') {
-                return $this->use_current_origin_for_local_asset($favicon);
-            }
-        }
-
-        if (! empty($site['favicon_url'])) {
-            return $this->use_current_origin_for_local_asset((string) $site['favicon_url']);
-        }
-
-        $default_site = $this->sites->get_default_site();
-        $default_favicon_id = (int) ($default_site['favicon_id'] ?? 0);
-
-        if ($default_favicon_id > 0) {
-            $favicon = wp_get_attachment_image_url($default_favicon_id, 'full');
-
-            if (is_string($favicon) && $favicon !== '') {
-                return $this->use_current_origin_for_local_asset($favicon);
-            }
-        }
-
-        if (! empty($default_site['favicon_url'])) {
-            return $this->use_current_origin_for_local_asset((string) $default_site['favicon_url']);
-        }
-
-        $defaults = $this->defaults();
-
-        return $this->use_current_origin_for_local_asset((string) ($defaults['favicon_url'] ?? ''));
     }
 
     private function get_packaged_brand_asset(string $name, string $kind): string
@@ -702,7 +642,6 @@ HTML;
             'dynamic_headline_parameter' => 'service',
             'company_name' => 'Ontario Refunds',
             'logo_url' => 'https://ontariorefunds.info/wp-content/uploads/2026/02/Ontario-Refunds-logo-color.png',
-            'favicon_url' => content_url('themes/Ontario/assets/images/fav.png'),
             'public_email' => 'support@ontariorefunds.info',
             'phone_number' => '+1 647 478 0877',
             'phone_href' => '+16474780877',
