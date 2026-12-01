@@ -7,7 +7,7 @@ if (! defined('ABSPATH')) {
 
 final class OSM_Current_Site
 {
-    private const SHARED_FAVICON_DOMAINS = [
+    private const ORANGE_DOMAINS = [
         'claimadvisory.org',
         'refundadvisory.org',
         'refundassist.pro',
@@ -151,7 +151,7 @@ final class OSM_Current_Site
         $logo = $this->get_packaged_brand_asset($brand, 'logo')
             ?: $this->get_packaged_brand_asset($domain, 'logo');
 
-        if ($logo !== '') {
+        if ($logo !== '' && ! self::is_orange_domain($domain)) {
             return $logo;
         }
 
@@ -167,6 +167,10 @@ final class OSM_Current_Site
             if (is_string($url) && $url !== '') {
                 return $this->use_current_origin_for_local_asset($url);
             }
+        }
+
+        if ($logo !== '') {
+            return $logo;
         }
 
         if (! empty($site['logo_url'])) {
@@ -460,6 +464,14 @@ HTML;
     public function filter_site_icon_url(string $url, int $size, int $blog_id): string
     {
         if ($this->uses_shared_favicon()) {
+            $favicon_id = (int) ($this->get_site()['favicon_id'] ?? 0);
+            if ($favicon_id > 0) {
+                $icon = wp_get_attachment_image_url($favicon_id, $size > 0 ? [$size, $size] : 'full');
+                if (is_string($icon) && $icon !== '') {
+                    return $this->use_current_origin_for_local_asset($icon);
+                }
+            }
+
             $size = in_array($size, [32, 180, 192, 270], true) ? $size : 512;
             $path = "assets/branding/favicon-{$size}.png";
 
@@ -476,7 +488,12 @@ HTML;
         $site = $this->get_site();
         $domain = $this->sites->normalize_host((string) ($site['primary_domain'] ?? ''));
 
-        return in_array($domain, self::SHARED_FAVICON_DOMAINS, true);
+        return self::is_orange_domain($domain);
+    }
+
+    public static function is_orange_domain(string $domain): bool
+    {
+        return in_array($domain, self::ORANGE_DOMAINS, true);
     }
 
     public function filter_frontend_url(string $url, string $path, ?string $orig_scheme, ?int $blog_id): string

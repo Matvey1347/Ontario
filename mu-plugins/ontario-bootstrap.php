@@ -23,7 +23,7 @@ const ONTARIO_BOOTSTRAP_VERSION = '1.1.1';
  * canonical cached document; the form reads them from location.search.
  */
 const ONTARIO_PAGE_CACHE_TTL = 300;
-const ONTARIO_PAGE_CACHE_VERSION = '9';
+const ONTARIO_PAGE_CACHE_VERSION = '11';
 
 function ontario_page_cache_directory(): string
 {
@@ -220,7 +220,7 @@ add_action('template_redirect', static function (): void {
     });
 }, -999999);
 
-add_action('save_post_ontario_site', 'ontario_page_cache_purge', 5);
+add_action('save_post_ontario_site', 'ontario_page_cache_purge', 100);
 add_action('update_option_osm_global_settings', 'ontario_page_cache_purge', 5);
 add_action('update_option_osm_localization_settings', 'ontario_page_cache_purge', 5);
 

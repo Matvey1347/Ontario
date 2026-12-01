@@ -55,6 +55,17 @@ body.ontario-design-classic-blue.ontario-sticky-contact-site .sticky-contact-cta
   color: #071522;
 }
 
+@media (max-width:380px) {
+  body.ontario-design-classic-blue.ontario-sticky-contact-site .sticky-contact-call {
+    flex-basis:54px;
+  }
+
+  body.ontario-design-classic-blue.ontario-sticky-contact-site .sticky-contact-cta {
+    font-size:.875rem;
+    line-height:1.2;
+  }
+}
+
 .ontario-design-classic-blue .newsite-hero {
   background: radial-gradient(ellipse at 14% 20%, #234e69, transparent 50%),
     linear-gradient(120deg, #142945, #192d50 48%, #102e40);
