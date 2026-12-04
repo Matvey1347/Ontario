@@ -7,6 +7,8 @@ return [
     'native_name' => 'English',
     'flag' => '🇬🇧',
     'strings' => [
+        'recovery.brand_name' => 'Financial Asset Recovery Group',
+        'recovery.intake_paused' => 'We are temporarily pausing new case submissions.',
         'site.notice' => 'Private case review • Free consultation • We do not accept US citizens • Not a government agency',
         'green.site_notice' => 'Not A Trading Platform • Free consultation • We do not accept US citizens • Not a government agency',
         'site.brand_home' => '{brand_name} home',

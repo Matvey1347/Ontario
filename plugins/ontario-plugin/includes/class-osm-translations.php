@@ -226,6 +226,10 @@ final class OSM_Translations
         $raw_enabled = $site['enabled_languages_raw'] ?? [];
         $site_enabled = $this->sanitize_language_codes(is_array($raw_enabled) ? $raw_enabled : [], $available);
         $site_default = sanitize_key((string) ($site['default_language_raw'] ?? ''));
+        if (function_exists('ontario_is_recovery_domain') && ontario_is_recovery_domain()) {
+            $site_enabled = $available;
+            $site_default = '';
+        }
 
         $enabled_languages = $site_enabled !== [] ? $site_enabled : $global['enabled_languages'];
         if ($enabled_languages === []) {

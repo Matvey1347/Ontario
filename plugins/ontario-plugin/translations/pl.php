@@ -7,6 +7,8 @@ return [
     'native_name' => 'Polski',
     'flag' => '🇵🇱',
     'strings' => [
+        'recovery.brand_name' => 'Financial Asset Recovery Group',
+        'recovery.intake_paused' => 'Przyjmowanie nowych zgłoszeń jest tymczasowo wstrzymane.',
         'site.notice' => 'Prywatny przegląd sprawy • Bezpłatna konsultacja • Nie obsługujemy obywateli USA • To nie jest agencja rządowa',
         'green.site_notice' => 'Nie jesteśmy platformą handlową • Bezpłatna konsultacja • Nie obsługujemy obywateli USA • To nie jest agencja rządowa',
         'site.brand_home' => 'Strona główna {brand_name}',

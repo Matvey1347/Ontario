@@ -21,6 +21,10 @@ final class OSM_Rest_Forms
         $this->zoho = $zoho;
         $this->logger = $logger;
 
+        if (function_exists('ontario_is_recovery_domain') && ontario_is_recovery_domain()) {
+            return;
+        }
+
         add_action('rest_api_init', [$this, 'register_routes']);
         add_action('wpcf7_before_send_mail', [$this, 'capture_cf7_submission'], 10, 1);
     }

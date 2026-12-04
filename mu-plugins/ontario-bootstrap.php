@@ -25,6 +25,67 @@ const ONTARIO_BOOTSTRAP_VERSION = '1.1.1';
 const ONTARIO_PAGE_CACHE_TTL = 300;
 const ONTARIO_PAGE_CACHE_VERSION = '12';
 
+const ONTARIO_RECOVERY_PRIMARY_DOMAIN = 'financialassetrecoverygroup.co';
+
+function ontario_recovery_request_host(): string
+{
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    return rtrim((string) preg_replace('/:[0-9]+$/', '', $host), '.');
+}
+
+function ontario_is_recovery_domain(): bool
+{
+    $host = ontario_recovery_request_host();
+    return in_array(preg_replace('/^www\./', '', $host), [
+        ONTARIO_RECOVERY_PRIMARY_DOMAIN,
+        'financialassetrecoverygroup.ltd',
+        'financialassetrecoverygroup.net',
+    ], true);
+}
+
+if (ontario_is_recovery_domain()) {
+    // Reject submissions before any form handler can store or forward data.
+    add_filter('rest_pre_dispatch', static function ($result, $server, WP_REST_Request $request) {
+        if (preg_match('#^/(?:ontario-site-manager/v1/lead|contact-form-7/v1/contact-forms/[^/]+/feedback)/?$#', $request->get_route())) {
+            return new WP_Error('ontario_intake_paused', '', ['status' => 403]);
+        }
+
+        return $result;
+    }, 10, 3);
+
+    add_filter('wpcf7_skip_mail', '__return_true');
+    add_action('template_redirect', static function (): void {
+        $method = (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET');
+        if (! in_array($method, ['GET', 'HEAD'], true)) {
+            status_header(405);
+            header('Allow: GET, HEAD');
+            exit;
+        }
+
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        if (ontario_recovery_request_host() !== ONTARIO_RECOVERY_PRIMARY_DOMAIN) {
+            wp_redirect('https://' . ONTARIO_RECOVERY_PRIMARY_DOMAIN . '/' . ltrim($uri, '/'), 301);
+            exit;
+        }
+    }, -1000);
+
+    add_action('template_redirect', static function (): void {
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        $template = WP_CONTENT_DIR . '/themes/Ontario/template-parts/recovery-information.php';
+        if (! is_readable($template) || ! function_exists('ontario_t')) {
+            status_header(503);
+            exit;
+        }
+
+        status_header(wp_parse_url($uri, PHP_URL_PATH) === '/' ? 200 : 404);
+        nocache_headers();
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+            require $template;
+        }
+        exit;
+    }, 2);
+}
+
 function ontario_page_cache_directory(): string
 {
     return WP_CONTENT_DIR . '/cache/ontario-page-cache';
@@ -63,6 +124,7 @@ function ontario_page_cache_request_key(): string
 {
     if (
         PHP_SAPI === 'cli'
+        || ontario_is_recovery_domain()
         || (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET')
         || ! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'off'
     ) {

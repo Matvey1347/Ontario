@@ -7,6 +7,8 @@ return [
     'native_name' => 'Français',
     'flag' => '🇫🇷',
     'strings' => [
+        'recovery.brand_name' => 'Financial Asset Recovery Group',
+        'recovery.intake_paused' => 'La réception de nouvelles demandes est temporairement suspendue.',
         'site.notice' => 'Examen privé de dossier • Consultation gratuite • Nous n\'acceptons pas les citoyens américains • Nous ne sommes pas un organisme public',
         'green.site_notice' => 'Nous ne sommes pas une plateforme de trading • Consultation gratuite • Nous n’acceptons pas les citoyens américains • Nous ne sommes pas un organisme public',
         'site.brand_home' => 'Accueil {brand_name}',
