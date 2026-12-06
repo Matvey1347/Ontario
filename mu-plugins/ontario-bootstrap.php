@@ -207,6 +207,21 @@ function ontario_bootstrap_preview_url(int $site_id): string
     return add_query_arg($args, home_url('/'));
 }
 
+function ontario_bootstrap_site_navigation_url(int $site_id): string
+{
+    $domain = (string) get_post_meta($site_id, '_osm_primary_domain', true);
+
+    if (get_post_meta($site_id, '_osm_is_active', true) === '1'
+        && str_contains($domain, '.')
+        && filter_var($domain, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
+        && ! filter_var($domain, FILTER_VALIDATE_IP)
+    ) {
+        return 'https://' . $domain . '/';
+    }
+
+    return ontario_bootstrap_preview_url($site_id);
+}
+
 add_action('init', static function (): void {
     if (get_option('ontario_theme_bootstrapped')) {
         return;
@@ -295,7 +310,7 @@ add_action('admin_bar_menu', static function (WP_Admin_Bar $wp_admin_bar): void 
     $wp_admin_bar->add_node([
         'id' => 'ontario-current-site',
         'title' => '<span class="ab-icon dashicons dashicons-admin-site-alt3"></span><span class="ab-label">' . esc_html($current_label) . '</span>',
-        'href' => $current_site_id > 0 ? ontario_bootstrap_preview_url($current_site_id) : home_url('/'),
+        'href' => $current_site_id > 0 ? ontario_bootstrap_site_navigation_url($current_site_id) : home_url('/'),
     ]);
 
     $posts = get_posts([
@@ -319,7 +334,7 @@ add_action('admin_bar_menu', static function (WP_Admin_Bar $wp_admin_bar): void 
             'id' => 'ontario-preview-site-' . (int) $post->ID,
             'parent' => 'ontario-current-site',
             'title' => $title,
-            'href' => ontario_bootstrap_preview_url((int) $post->ID),
+            'href' => ontario_bootstrap_site_navigation_url((int) $post->ID),
         ]);
     }
 }, 90);
