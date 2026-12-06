@@ -270,8 +270,11 @@ html.is-telegram-webview body.ontario-sticky-contact-site { padding-top:0; }
 html.is-ios-webkit body.ontario-sticky-contact-site .site-header,
 html.is-telegram-webview body.ontario-sticky-contact-site .site-header { position:relative; top:auto; }
 body.ontario-sticky-contact-site #newsiteQuickForm { scroll-margin-top:118px; }
-body.ontario-sticky-contact-site .newsite-call-prompt { margin:13px 0 0; color:#b8c4b9; text-align:center; font-size:.92rem; }
-body.ontario-sticky-contact-site .newsite-call-prompt a { color:#c4ed73; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.newsite-hero-form .newsite-call-prompt { margin:13px 0 0; color:#b8c4b9; text-align:center; font-size:.92rem; overflow-wrap:anywhere; }
+.newsite-hero-form .newsite-call-prompt a { display:inline-block; max-width:100%; color:#c4ed73; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:900px) {
+  .newsite-hero__grid, .newsite-hero__conversion { grid-template-columns:minmax(0, 1fr); }
+}
 body.ontario-sticky-contact-site .newsite-hero__intro,
 body.refundassist-site .newsite-hero__intro { display:flex; flex-direction:column; }
 body.ontario-sticky-contact-site .newsite-hero__intro > .newsite-kicker,
