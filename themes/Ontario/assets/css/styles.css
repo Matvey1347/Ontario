@@ -2665,8 +2665,7 @@ textarea.is-invalid,
     display: none;
   }
 
-  body.ontario-sticky-contact-site .nav-actions .phone-cta-pulse,
-  body.refundassist-site .nav-actions .phone-cta-pulse {
+  .site-header .nav-actions .phone-cta-pulse {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -2793,8 +2792,7 @@ textarea.is-invalid,
     width: 92px;
   }
 
-  body.ontario-sticky-contact-site .nav-actions .phone-cta-pulse,
-  body.refundassist-site .nav-actions .phone-cta-pulse {
+  .site-header .nav-actions .phone-cta-pulse {
     min-height: 34px;
     gap: 2px;
     padding: 4px 5px;

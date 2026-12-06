@@ -15,11 +15,6 @@ $phone_label = ontario_t('form.light_phone', [], 'Phone Number');
 $email_label = ontario_t('form.light_email', [], 'Email Address');
 $contact_phone = ontario_site_field('phone_number');
 $contact_phone_href = ontario_site_field('phone_href');
-$show_call_prompt = ontario_uses_sticky_contact() || in_array(ontario_site_field('primary_domain'), [
-    'financialassetrecoverygroup.co',
-    'financialassetrecoverygroup.ltd',
-    'financialassetrecoverygroup.net',
-], true);
 $hero_copy = $is_torontorefund_site
     ? ontario_t_site_override_or('newsite.hero.copy', 'torontorefund.newsite.hero.copy', ['brand_name' => $brand_name], 'We review transaction paths, wallet activity, and the records available to you, then prepare clear findings that help explain practical next steps.')
     : $t('newsite.hero.copy', 'Lost money to an online scam, fraudulent investment platform, or cryptocurrency fraud? {brand_name} helps you review your case, trace transactions, organize evidence, and understand possible next steps.');
@@ -59,7 +54,7 @@ get_header();
       <?php $contact_consent = ontario_form_contact_consent(); ?>
       <label class="checkbox-field" for="newsiteLossConfirm"><input id="newsiteLossConfirm" name="lossConfirm" type="checkbox" required data-label="<?php echo esc_attr(wp_strip_all_tags($contact_consent)); ?>" /><span><?php echo $contact_consent; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></label>
       <button class="btn btn-primary" type="submit"><?php echo esc_html($is_requested_site ? ontario_t('hero.request_free_case_review', [], 'Request Free Case Review') : ontario_t('hero.form_submit', [], 'Get A Free Consultation')); ?></button>
-      <?php if ($show_call_prompt && $contact_phone !== '' && $contact_phone_href !== '') : ?>
+      <?php if (ontario_uses_phone_cta() && $contact_phone !== '' && $contact_phone_href !== '') : ?>
         <p class="newsite-call-prompt">
           <?php echo esc_html(ontario_t('phone.tap_to_call_prefix')); ?>
           <a href="tel:<?php echo esc_attr($contact_phone_href); ?>" aria-label="<?php echo esc_attr(ontario_t('phone.call', ['phone' => $contact_phone])); ?>"><?php echo esc_html($contact_phone); ?></a>

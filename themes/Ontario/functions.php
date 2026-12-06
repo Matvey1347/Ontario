@@ -494,6 +494,15 @@ function ontario_uses_sticky_contact(): bool
         || (method_exists('OSM_Current_Site', 'is_orange_domain') && OSM_Current_Site::is_orange_domain(ontario_site_field('primary_domain', $host)));
 }
 
+function ontario_uses_phone_cta(): bool
+{
+    return ontario_uses_sticky_contact() || in_array(ontario_site_field('primary_domain'), [
+        'financialassetrecoverygroup.co',
+        'financialassetrecoverygroup.ltd',
+        'financialassetrecoverygroup.net',
+    ], true);
+}
+
 add_filter('body_class', static function (array $classes): array {
     $effective_mode = ontario_effective_display_mode();
     $site_mode = ontario_site_display_mode();

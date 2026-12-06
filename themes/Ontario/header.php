@@ -53,7 +53,7 @@ $current_language = ontario_current_language();
 $is_newsite_page = ontario_uses_newsite_design();
 $header_host = strtolower((string) (wp_parse_url(home_url('/'), PHP_URL_HOST) ?: ''));
 $is_refundassist_site = $header_host === 'refundassist.info' || $header_host === 'www.refundassist.info';
-$is_phone_cta_site = ontario_uses_sticky_contact();
+$is_phone_cta_site = ontario_uses_phone_cta();
 $has_local_sections = ontario_requested_site_path() === '';
 $section_href = static fn (string $id): string => $has_local_sections ? '#' . $id : home_url('/#' . $id);
 $header_cta_href = $has_local_sections
