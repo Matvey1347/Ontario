@@ -484,23 +484,9 @@ add_action('after_setup_theme', static function (): void {
     add_theme_support('html5', ['search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
 });
 
-function ontario_uses_sticky_contact(): bool
-{
-    $host = strtolower((string) (wp_parse_url(home_url('/'), PHP_URL_HOST) ?: ''));
-    $host = preg_replace('/^www\./', '', $host) ?? $host;
-
-    return str_contains($host, 'ontarioclaims')
-        || in_array($host, ['refundassist.info', 'primeadvisorycanada.info'], true)
-        || (method_exists('OSM_Current_Site', 'is_orange_domain') && OSM_Current_Site::is_orange_domain(ontario_site_field('primary_domain', $host)));
-}
-
 function ontario_uses_phone_cta(): bool
 {
-    return ontario_uses_sticky_contact() || in_array(ontario_site_field('primary_domain'), [
-        'financialassetrecoverygroup.co',
-        'financialassetrecoverygroup.ltd',
-        'financialassetrecoverygroup.net',
-    ], true);
+    return ontario_site_field('phone_number') !== '' && ontario_site_field('phone_href') !== '';
 }
 
 add_filter('body_class', static function (array $classes): array {
@@ -523,7 +509,7 @@ add_filter('body_class', static function (array $classes): array {
     if ($site_host === 'refundassist.info' || $site_host === 'www.refundassist.info') {
         $classes[] = 'refundassist-site';
     }
-    if (ontario_uses_sticky_contact()) {
+    if (ontario_uses_phone_cta()) {
         $classes[] = 'ontario-sticky-contact-site';
     }
 

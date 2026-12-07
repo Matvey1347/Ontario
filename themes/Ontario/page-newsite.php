@@ -54,7 +54,7 @@ get_header();
       <?php $contact_consent = ontario_form_contact_consent(); ?>
       <label class="checkbox-field" for="newsiteLossConfirm"><input id="newsiteLossConfirm" name="lossConfirm" type="checkbox" required data-label="<?php echo esc_attr(wp_strip_all_tags($contact_consent)); ?>" /><span><?php echo $contact_consent; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></label>
       <button class="btn btn-primary" type="submit"><?php echo esc_html($is_requested_site ? ontario_t('hero.request_free_case_review', [], 'Request Free Case Review') : ontario_t('hero.form_submit', [], 'Get A Free Consultation')); ?></button>
-      <?php if (ontario_uses_phone_cta() && $contact_phone !== '' && $contact_phone_href !== '') : ?>
+      <?php if (ontario_uses_phone_cta()) : ?>
         <p class="newsite-call-prompt">
           <?php echo esc_html(ontario_t('phone.tap_to_call_prefix')); ?>
           <a href="tel:<?php echo esc_attr($contact_phone_href); ?>" aria-label="<?php echo esc_attr(ontario_t('phone.call', ['phone' => $contact_phone])); ?>"><?php echo esc_html($contact_phone); ?></a>
